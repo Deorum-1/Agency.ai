@@ -3,6 +3,8 @@ import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
 import Trustedby from "./components/Trustedby.jsx";
 import Services from "./components/Services.jsx";
+import OurWork from "./components/OurWork.jsx";
+import Teams from "./components/Teams.jsx";
 
 const App = () => {
   const [theme, setTheme] = useState(localStorage.getItem("theme") || "light");
@@ -13,6 +15,8 @@ const App = () => {
       <Hero />
       <Trustedby />
       <Services />
+      <OurWork />
+      <Teams />
     </div>
   );
 };
