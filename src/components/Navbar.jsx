@@ -1,10 +1,11 @@
 import React from "react";
 import assets from "../assets/assets";
+import ThemeToggleBtn from "./ThemeToggleBtn";
 
-const Navbar = (theme, setTheme) => {
+const Navbar = ({ theme, setTheme }) => {
   const [sidebarOpen, setSidebarOpen] = React.useState(false);
   return (
-    <div className="flex justify-between items-center px-4 sm:px-12 lg:px-24 xl:px-40 sticky top-0 z-20 bacdrop-blur-xl font-medium bg-white/50 dark:bg-gray-900/70">
+    <div className="flex justify-between items-center p-4  sm:px-12 lg:px-24 xl:px-40 sticky top-0 z-20 bacdrop-blur-xl font-medium bg-white/50 dark:bg-gray-900/70">
       <img
         src={theme === "dark" ? assets.logo_dark : assets.logo}
         alt=""
@@ -56,6 +57,7 @@ const Navbar = (theme, setTheme) => {
       </div>
 
       <div className="flex items-center gap-2 sm:gap-4">
+        <ThemeToggleBtn theme={theme} setTheme={setTheme} />
         <img
           src={theme === "dark" ? assets.menu_icon_dark : assets.menu_icon}
           alt=""

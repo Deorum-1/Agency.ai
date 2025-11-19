@@ -2,11 +2,11 @@ import React, { useState } from "react";
 import Navbar from "./components/Navbar.jsx";
 
 const App = () => {
-  const [theme, setTheme] = useState("light");
+  const [theme, setTheme] = useState(localStorage.getItem("theme") || "light");
 
   return (
     <div className="dark:bg-black relative">
-      <Navbar theme={theme} setTheme={setTheme}  />
+      <Navbar theme={theme} setTheme={setTheme} />
     </div>
   );
 };
