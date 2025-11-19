@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
 import Trustedby from "./components/Trustedby.jsx";
+import Services from "./components/Services.jsx";
 
 const App = () => {
   const [theme, setTheme] = useState(localStorage.getItem("theme") || "light");
@@ -11,6 +12,7 @@ const App = () => {
       <Navbar theme={theme} setTheme={setTheme} />
       <Hero />
       <Trustedby />
+      <Services />
     </div>
   );
 };
