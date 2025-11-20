@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import { motion } from "motion/react";
 
 const ServiceCard = ({ service, index }) => {
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -11,7 +12,11 @@ const ServiceCard = ({ service, index }) => {
     setPosition({ x: e.clientX - bounds.left, y: e.clientY - bounds.top });
   };
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, delay: index * 0.2 }}
+      viewport={{ once: true }}   
       className="relative overflow-hidden max-w-lg m-2 sm:m-4 rounded-xl border border-gray-200 shadow-2xl shadow-gray-100 dark:shadow-white/10 cursor-pointer"
       onMouseEnter={() => setVisible(true)}
       onMouseLeave={() => setVisible(false)}
@@ -38,7 +43,7 @@ const ServiceCard = ({ service, index }) => {
         </div>
       </div>
       {/* </div> */}
-    </div>
+    </motion.div>
   );
 };
 
