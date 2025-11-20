@@ -5,18 +5,22 @@ import Trustedby from "./components/Trustedby.jsx";
 import Services from "./components/Services.jsx";
 import OurWork from "./components/OurWork.jsx";
 import Teams from "./components/Teams.jsx";
+import ContactUs from "./components/ContactUs.jsx";
+import { Toaster } from "react-hot-toast";
 
 const App = () => {
   const [theme, setTheme] = useState(localStorage.getItem("theme") || "light");
 
   return (
     <div className="dark:bg-black relative">
+      <Toaster />
       <Navbar theme={theme} setTheme={setTheme} />
       <Hero />
       <Trustedby />
       <Services />
       <OurWork />
       <Teams />
+      <ContactUs />
     </div>
   );
 };
