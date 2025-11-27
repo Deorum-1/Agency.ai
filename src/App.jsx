@@ -12,10 +12,10 @@ const App = () => {
   const dotRef = useRef(null);
   const outlineRef = useRef(null);
 
-  useEffect;
-  const [theme, setTheme] = useState(
-    localStorage.getItem("theme") ? localStorage.getItem("theme") : "light"
-  );
+  // useEffect;
+  const [theme, setTheme] = useState(localStorage.getItem("theme") ?? "light");
+  console.log({ theme });
+
   // Ref for custom cursor position tracking
   const mouse = useRef({ x: 0, y: 0 });
   const position = useRef({ x: 0, y: 0 });
